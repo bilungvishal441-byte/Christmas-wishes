@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali - Aapke Naam Ka Link</title>
+    <!-- Font Awesome (for WhatsApp Icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* CSS for Diwali Theme and Firecracker Effects */
+        :root {
+            --diwali-gold: #FFC300;
+            --diwali-red: #D9534F;
+            --diwali-dark: #360000;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            text-align: center;
+            padding: 20px;
+            background-color: #0b1a2d; 
+            color: #fff;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            background-color: #fff9e6; 
+            box-shadow: 0 0 25px var(--diwali-gold), 0 0 40px rgba(255, 165, 0, 0.5); 
+            color: var(--diwali-dark);
+            position: relative;
+            z-index: 10;
+        }
+
+        .greeting-text {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--diwali-red);
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px var(--diwali-gold);
+            animation: pulse 1.5s infinite; 
+        }
+
+        #mainImage {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 6px double var(--diwali-dark); 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        input[type="text"] {
+            padding: 14px;
+            margin: 10px;
+            border-radius: 10px;
+            border: 2px solid var(--diwali-gold);
+            width: 80%;
+            max-width: 350px;
+            box-sizing: border-box;
+            font-size: 17px;
+        }
+
+        /* Styling for the new Share Button */
+        #mainActionButton {
+            background-color: #25D366; /* WhatsApp Green */
+            color: white;
+            cursor: pointer;
+            border: none;
+            padding: 14px 20px;
+            margin: 10px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 350px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #mainActionButton:hover {
+            background-color: #1DA851;
+            transform: scale(1.05);
+        }
+
+        #mainActionButton i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        #resultLink {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px dashed var(--diwali-red);
+            border-radius: 10px;
+            display: none;
+            word-wrap: break-word;
+            background-color: #ffe0b2; 
+            text-align: left;
+            color: var(--diwali-dark);
+        }
+
+        #shareableUrl {
+            color: #007bff;
+            font-weight: 600;
+        }
+
+        /* --- Firework CSS (Increased Scale) --- */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.9; /* Slightly more visible */
+        }
+        
+        .firework-particle {
+            position: absolute;
+            width: 5px; /* Increased size */
+            height: 5px; /* Increased size */
+            background-color: var(--diwali-gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: firework 2s ease-out forwards; /* Longer animation */
+        }
+
+        @keyframes firework {
+            0% { 
+                transform: translate(0, 0) scale(1); 
+                opacity: 1;
+            }
+            50% {
+                transform: translate(var(--x), var(--y)) scale(1.8); /* Bigger explosion */
+                opacity: 0.8;
+                box-shadow: 0 0 15px #ff6347, 0 0 30px var(--diwali-gold); /* Brighter glow */
+            }
+            100% { 
+                transform: translate(var(--x), var(--y)) scale(0);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="fireworks" class="fireworks-container"></div>
+
+<div class="container">
+    <div class="greeting-text" id="greetingMessage">Merry Christmas!</div>
+
+    <img id="mainImage" src="merry Christmas.gif" alt="Greeting Animation">
+
+    <!-- The Personalization Section -->
+    <div id="personalization">
+        <p id="promptText">Apna naam likhein aur link share karein:</p>
+        <input type="text" id="senderName" placeholder="Yahan apna naam likhein">
+        
+        <!-- Updated Button with WhatsApp Icon -->
+        <button onclick="shareGreetingLink()" id="mainActionButton">
+            <i class="fab fa-whatsapp"></i> WhatsApp par Share Karein
+        </button>
+
+        <!-- Result Link Section (Fallback/Manual Copy) -->
+        <div id="resultLink" style="display: none;">
+            <p><strong>Agar Share Option kaam nahi karta, toh yeh Link Copy Karein:</strong></p>
+            <a id="shareableUrl" href="#" target="_blank"></a>
+            <br><br>
+            <button onclick="copyLink()" style="background-color: #007bff;">Copy Link</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // JavaScript Logic
+    document.addEventListener('DOMContentLoaded', (event) => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const sender = urlParams.get('name');
+        const greetingMessage = document.getElementById('greetingMessage');
+        const senderInput = document.getElementById('senderName');
+        const promptText = document.getElementById('promptText');
+        const mainActionButton = document.getElementById('mainActionButton');
+
+        if (sender) {
+            // Shared Link Mode
+            const decodedSender = decodeURIComponent(sender);
+            
+            greetingMessage.innerHTML = `<span style="color: #ff6347;">Happy Diwali</span> ${decodedSender} ki taraf se!`;
+            
+            promptText.textContent = 'Ab aap apna naam likhkar aage share kar sakte hain:';
+            senderInput.placeholder = 'Aage bhejney ke liye apna naam likhein';
+            
+            // Firecracker effect chalu karna
+            createFireworkEffect();
+            
+        } else {
+            // Original Page Mode
+            greetingMessage.textContent = 'Merry Christmas!';
+            promptText.textContent = 'Apna naam likhein aur link share karein:';
+            senderInput.placeholder = 'Yahan apna naam likhein';
+            mainActionButton.innerHTML = '<i class="fab fa-whatsapp"></i> WhatsApp par Share Karein';
+        }
+    });
+
+    // --- Link Generation and Sharing ---
+    async function shareGreetingLink() {
+        const senderName = document.getElementById('senderName').value.trim();
+        const resultLinkDiv = document.getElementById('resultLink');
+        const shareableUrlElement = document.getElementById('shareableUrl');
+
+        if (senderName === "") {
+            alert("Kripya apna naam likhein!");
+            return;
+        }
+
+        const baseUrl = window.location.origin + window.location.pathname;
+        const finalUrl = baseUrl + '?name=' + encodeURIComponent(senderName);
+        const shareText = `*Happy Diwali!* 🎉 Yeh special greeting dekhein ${senderName} ki taraf se! \n\n`;
+
+        // Check if Web Share API is supported (for mobile sharing)
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: 'Happy Diwali Greeting',
+                    text: shareText,
+                    url: finalUrl,
+                });
+                document.getElementById('promptText').textContent = "Aapka greeting safaltapoorvak share ho gaya hai!";
+                resultLinkDiv.style.display = 'none';
+
+            } catch (error) {
+                if (error.name !== 'AbortError') {
+                    alert('Share karne mein dikkat aayi. Kripya neeche se link copy karein.');
+                    showManualLink(finalUrl, shareableUrlElement, resultLinkDiv);
+                }
+            }
+        } else {
+            // Fallback for non-supported browsers (Desktop/Older)
+            alert('Automatic share option uplabdh nahi hai. Kripya neeche se link copy karein aur WhatsApp par paste karein.');
+            showManualLink(finalUrl, shareableUrlElement, resultLinkDiv);
+        }
+    }
+    
+    function showManualLink(url, element, div) {
+        element.href = url;
+        element.textContent = url;
+        div.style.display = 'block';
+        document.getElementById('mainActionButton').style.display = 'none'; // Hide share button
+        document.getElementById('promptText').textContent = "Link ban gaya hai. Kripya link ko copy karein aur share karein:";
+    }
+
+    function copyLink() {
+        const shareableUrl = document.getElementById('shareableUrl').textContent;
+        navigator.clipboard.writeText(shareableUrl).then(() => {
+            alert('Link copy ho gaya! Ab aap ise share kar sakte hain.');
+        }, (err) => {
+            console.error('Could not copy text: ', err);
+            alert('Copy nahi ho saka, kripya link ko khud se copy karein.');
+        });
+    }
+
+    // --- Firework Function (3x Multiplied) ---
+    function createFireworkEffect() {
+        const fireworksContainer = document.getElementById('fireworks');
+        const colors = ["#FFC300", "#FF6347", "#FFFFFF", "#5cb85c"];
+        const numParticles = 60; // Increased to 60 (was 40)
+
+        function burst(x, y) {
+            for (let i = 0; i < numParticles; i++) {
+                const particle = document.createElement('span');
+                particle.className = 'firework-particle';
+                
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+                // Explosion spread (Increased spread to 300)
+                const randX = (Math.random() - 0.5) * 300; 
+                const randY = (Math.random() - 0.5) * 300; 
+                
+                particle.style.setProperty('--x', `${randX}px`);
+                particle.style.setProperty('--y', `${randY}px`);
+
+                particle.style.animationDelay = `${Math.random() * 0.7}s`; // Slightly longer delay spread
+                
+                fireworksContainer.appendChild(particle);
+
+                particle.addEventListener('animationend', () => {
+                    particle.remove();
+                });
+            }
+        }
+        
+        // Burst locations (Increased number of initial bursts)
+        const burstLocations = [
+            { x: '15vw', y: '85vh' },
+            { x: '50vw', y: '70vh' },
+            { x: '85vw', y: '95vh' },
+            { x: '30vw', y: '78vh' }, // New burst
+            { x: '65vw', y: '88vh' }  // New burst
+        ];
+
+        // Trigger multiple bursts (3 times the original effect)
+        let burstCount = 0;
+        const maxBursts = 3; 
+
+        function triggerBursts() {
+            burstLocations.forEach((loc, index) => {
+                setTimeout(() => {
+                    const x = window.innerWidth * (parseFloat(loc.x) / 100);
+                    const y = window.innerHeight * (parseFloat(loc.y) / 100);
+                    // Add some random offset to make it look less repetitive
+                    const offsetX = (Math.random() * 100 - 50); 
+                    const offsetY = (Math.random() * 100 - 50); 
+                    burst(x + offsetX, y + offsetY);
+                }, index * 400 + burstCount * 1500); // Tighter timing
+            });
+            burstCount++;
+        }
+
+        // Initial 3 bursts, then repeating
+        triggerBursts();
+        setTimeout(triggerBursts, 1500);
+        setTimeout(triggerBursts, 3000);
+
+        // Repeat the effect every few seconds after the initial show
+        setInterval(() => {
+             triggerBursts();
+        }, 5000); 
+    }
+</script>
+
+</body>
+</html>
+<script type="text/javascript">
+  atOptions = {
+  	'key' : 'f00a87aaff10ae39fadf34fa63d14150',
+  	'format' : 'iframe',
+  	'height' : 60,
+  	'width' : 468,
+  	'params' : {}
+  };
+</script>
+<script
+  type="text/javascript"
+  src="https://www.highperformanceformat.com/f00a87aaff10ae39fadf34fa63d14150/invoke.js"
+></script>
